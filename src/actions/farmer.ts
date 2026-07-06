@@ -60,7 +60,7 @@ export async function createProduct(userId: string, productData: any) {
         farmerId: farmer.id,
         categoryId: validatedData.categoryId,
         name: validatedData.name,
-        description: validatedData.description,
+        description: validatedData.description || "No description provided.",
         price: validatedData.price,
         quantity: validatedData.quantity,
         unit: validatedData.unit,
@@ -101,7 +101,7 @@ export async function updateProduct(productId: string, userId: string, productDa
       data: {
         categoryId: validatedData.categoryId,
         name: validatedData.name,
-        description: validatedData.description,
+        description: validatedData.description || "No description provided.",
         price: validatedData.price,
         quantity: validatedData.quantity,
         unit: validatedData.unit,

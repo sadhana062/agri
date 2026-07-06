@@ -80,8 +80,8 @@ export async function getChatPartners(userId: string) {
 
     // Combine and deduplicate
     const partnerMap = new Map();
-    sent.forEach((m) => partnerMap.set(m.receiver.id, m.receiver));
-    received.forEach((m) => partnerMap.set(m.sender.id, m.sender));
+    sent.forEach((m: any) => partnerMap.set(m.receiver.id, m.receiver));
+    received.forEach((m: any) => partnerMap.set(m.sender.id, m.sender));
 
     return { success: true, partners: Array.from(partnerMap.values()) };
   } catch (error: any) {

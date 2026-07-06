@@ -23,7 +23,7 @@ export async function registerUser(formData: any) {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     // Create user and profile in a transaction
-    const user = await db.$transaction(async (tx) => {
+    const user = await db.$transaction(async (tx: any) => {
       const newUser = await tx.user.create({
         data: {
           name,

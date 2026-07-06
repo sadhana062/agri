@@ -35,7 +35,7 @@ export async function GET() {
     let totalRevenue = 0;
     let totalSalesCount = 0;
 
-    orders.forEach((order) => {
+    orders.forEach((order: any) => {
       if (order.status === "DELIVERED" || order.status === "ACCEPTED") {
         totalRevenue += order.totalAmount;
         totalSalesCount += 1;
@@ -46,7 +46,7 @@ export async function GET() {
         monthlyData[monthName] = (monthlyData[monthName] || 0) + order.totalAmount;
 
         // Crop distribution
-        order.items.forEach((item) => {
+        order.items.forEach((item: any) => {
           const name = item.product.name;
           cropData[name] = (cropData[name] || 0) + item.price * item.quantity;
         });

@@ -54,7 +54,7 @@ export async function submitVerification(userId: string, docData: any) {
 
     const validatedData = CompanyVerificationSchema.parse(docData);
 
-    const result = await db.$transaction(async (tx) => {
+    const result = await db.$transaction(async (tx: any) => {
       // 1. Update company status to PENDING verification, and document strings
       const updatedCompany = await tx.company.update({
         where: { id: company.id },
@@ -175,7 +175,17 @@ export async function placeOrder(userId: string, orderData: any) {
         },
       });
 
-      // 7. Notify farmer
+      // 7. Create Purchase record
+      await tx.purchase.create({
+        data: {
+          buyerId: userId,
+          productId,
+          quantityPurchased: quantity,
+          totalAmount,
+        },
+      });
+
+      // 8. Notify farmer
       await tx.notification.create({
         data: {
           userId: product.farmer.userId,
@@ -185,7 +195,7 @@ export async function placeOrder(userId: string, orderData: any) {
         },
       });
 
-      // 8. Log activity
+      // 9. Log activity
       await tx.activityHistory.create({
         data: {
           userId,

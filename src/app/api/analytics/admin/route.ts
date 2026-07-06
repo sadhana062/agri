@@ -13,7 +13,7 @@ export async function GET() {
     // 1. User growth aggregate
     const users = await db.user.findMany({ select: { createdAt: true } });
     const userGrowthMap: { [key: string]: number } = {};
-    users.forEach((u) => {
+    users.forEach((u: any) => {
       const month = u.createdAt.toLocaleString("default", { month: "short" });
       userGrowthMap[month] = (userGrowthMap[month] || 0) + 1;
     });
@@ -32,7 +32,7 @@ export async function GET() {
       },
     });
 
-    const categoryAnalysis = categories.map((c) => ({
+    const categoryAnalysis = categories.map((c: any) => ({
       name: c.name,
       value: c._count.products,
     }));
@@ -43,7 +43,7 @@ export async function GET() {
       select: { amount: true, createdAt: true },
     });
     const monthlyTransMap: { [key: string]: number } = {};
-    payments.forEach((p) => {
+    payments.forEach((p: any) => {
       const month = p.createdAt.toLocaleString("default", { month: "short" });
       monthlyTransMap[month] = (monthlyTransMap[month] || 0) + p.amount;
     });

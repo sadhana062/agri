@@ -38,7 +38,7 @@ export async function GET() {
     const categorySpend: { [key: string]: number } = {};
     const monthlySpend: { [key: string]: number } = {};
 
-    orders.forEach((order) => {
+    orders.forEach((order: any) => {
       if (order.status !== "CANCELLED") {
         totalSpent += order.totalAmount;
 
@@ -46,7 +46,7 @@ export async function GET() {
         const monthName = date.toLocaleString("default", { month: "short" });
         monthlySpend[monthName] = (monthlySpend[monthName] || 0) + order.totalAmount;
 
-        order.items.forEach((item) => {
+        order.items.forEach((item: any) => {
           const categoryName = item.product.category.name;
           categorySpend[categoryName] = (categorySpend[categoryName] || 0) + item.price * item.quantity;
         });

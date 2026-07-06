@@ -51,7 +51,7 @@ export async function processCompanyVerification(
   adminUserId: string
 ) {
   try {
-    const result = await db.$transaction(async (tx) => {
+    const result = await db.$transaction(async (tx: any) => {
       // 1. Update VerificationRequest
       const request = await tx.verificationRequest.update({
         where: { id: requestId },

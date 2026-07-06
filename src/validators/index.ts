@@ -34,7 +34,7 @@ export const RegisterSchema = z.object({
 
 export const ProductSchema = z.object({
   name: z.string().min(3, "Name must be at least 3 characters"),
-  description: z.string().min(10, "Description must be at least 10 characters"),
+  description: z.preprocess((val) => val || "No description provided.", z.string().min(10, "Description must be at least 10 characters").optional()),
   price: z.preprocess((val) => Number(val), z.number().min(1, "Price must be at least 1")),
   quantity: z.preprocess((val) => Number(val), z.number().min(0, "Quantity cannot be negative")),
   unit: z.string().min(1, "Unit is required"),

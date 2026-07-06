@@ -57,6 +57,7 @@ model User {
   wishlists       Wishlist[]
   auditLogs       AuditLog[]
   activities      ActivityHistory[]
+  purchases       Purchase[]
 }
 
 model Farmer {
@@ -120,6 +121,7 @@ model Product {
   orderItems  OrderItem[]
   reviews     Review[]
   wishlist    Wishlist[]
+  purchases   Purchase[]
 }
 
 model Order {
@@ -234,3 +236,15 @@ model ActivityHistory {
   description String
   createdAt   DateTime @default(now())
 }
+
+model Purchase {
+  id                String   @id @default(uuid())
+  buyerId           String
+  buyer             User     @relation(fields: [buyerId], references: [id], onDelete: Cascade)
+  productId         String
+  product           Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  quantityPurchased Float
+  totalAmount       Float
+  purchaseDate      DateTime @default(now())
+}
+
