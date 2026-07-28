@@ -9,6 +9,7 @@ import {
 } from "@/components/charts/DashboardCharts";
 import { DollarSign, ShoppingBag, Truck, CheckCircle, Clock } from "lucide-react";
 import Link from "next/link";
+import { ExportReadinessWidget } from "@/components/ExportReadinessWidget";
 
 export default async function FarmerDashboardPage() {
   const session = await getServerSession(authOptions);
@@ -134,8 +135,11 @@ export default async function FarmerDashboardPage() {
         </div>
       </div>
 
-      {/* Analytics Charts Grid */}
+      {/* Export Readiness Widget */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="lg:col-span-3">
+          <ExportReadinessWidget />
+        </div>
         {/* Monthly Revenue Bar Chart */}
         <div className="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 rounded-2xl p-6 shadow-sm lg:col-span-2">
           <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-6">

@@ -58,6 +58,7 @@ export default async function DashboardLayout({
       case "FARMER":
         return [
           { name: "Overview", href: "/dashboard/farmer", icon: <LayoutDashboard className="h-5 w-5" /> },
+          { name: "Export Readiness", href: "/dashboard/farmer/export-readiness", icon: <Globe className="h-5 w-5" /> },
           { name: "Farm Profile", href: "/dashboard/farmer/profile", icon: <Building className="h-5 w-5" /> },
           { name: "Manage Products", href: "/dashboard/farmer/products", icon: <ShoppingBag className="h-5 w-5" /> },
           { name: "Orders", href: "/dashboard/farmer/orders", icon: <History className="h-5 w-5" /> },
