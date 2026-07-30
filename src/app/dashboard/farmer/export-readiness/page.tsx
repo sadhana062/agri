@@ -23,6 +23,11 @@ import {
   ArrowRight,
   RefreshCw,
   Coins,
+  TrendingUp,
+  ShieldAlert,
+  Box,
+  Star,
+  BarChart3,
 } from "lucide-react";
 
 // List of agent configuration metadata to help build the UI
@@ -47,6 +52,12 @@ const AGENT_META: Record<
     description: "Assesses meteorological impact on harvest and logistics.",
     icon: <CloudSun className="h-5 w-5" />,
     color: "amber",
+  },
+  yield_forecasting: {
+    name: "Predictive Yield Forecasting",
+    description: "Forecasts crop yield before harvest based on soil & weather.",
+    icon: <TrendingUp className="h-5 w-5" />,
+    color: "lime",
   },
   sustainability: {
     name: "Sustainability Tracker",
@@ -78,17 +89,41 @@ const AGENT_META: Record<
     icon: <Truck className="h-5 w-5" />,
     color: "cyan",
   },
+  insurance_recommendation: {
+    name: "Insurance Recommendation",
+    description: "Suggests crop and shipment cargo policies based on risk.",
+    icon: <ShieldAlert className="h-5 w-5" />,
+    color: "orange",
+  },
   "compliance-documentation": {
     name: "Compliance & Documentation",
     description: "Audits customs compliance and paperwork checklists.",
     icon: <FileCheck className="h-5 w-5" />,
     color: "rose",
   },
+  packaging_labeling: {
+    name: "Packaging & Labeling",
+    description: "Ensures products meet destination packaging/label laws.",
+    icon: <Box className="h-5 w-5" />,
+    color: "fuchsia",
+  },
   "financial-assistance": {
     name: "Financial Assistance",
     description: "Checks eligible state subsidies and credit lines.",
     icon: <Coins className="h-5 w-5" />,
-    color: "orange",
+    color: "sky",
+  },
+  feedback_rating: {
+    name: "Feedback & Buyer Rating",
+    description: "Tracks transaction outcome feedback and complaint patterns.",
+    icon: <Star className="h-5 w-5" />,
+    color: "yellow",
+  },
+  farmer_analytics: {
+    name: "Farmer Analytics Dashboard",
+    description: "Aggregates export history, earnings, and performance metrics.",
+    icon: <BarChart3 className="h-5 w-5" />,
+    color: "pink",
   },
 };
 
@@ -232,14 +267,14 @@ export default function ExportReadinessPage() {
       const data: WorkflowResponse = await response.json();
 
       // Sequential animation simulation (gives standard 500ms delay per agent check)
-      const agentCount = 10;
+      const agentCount = 15;
       for (let i = 0; i < agentCount; i++) {
         setAnimationStep(i);
         await new Promise((resolve) => setTimeout(resolve, 600));
       }
 
       setPipelineData(data);
-      setAnimationStep(10); // Finished
+      setAnimationStep(15); // Finished
     } catch (err) {
       console.error(err);
       setAnimationStep(-1);
@@ -273,7 +308,7 @@ export default function ExportReadinessPage() {
             AgriBridge Global Agentic Pipeline
           </h1>
           <p className="text-emerald-100/80 text-sm sm:text-base leading-relaxed">
-            Submit farm data profiles to run our 10-agent coordination workflow. This processes farm quality inspection, weather risk, carbon offset estimation, market pricing, and customs audit.
+            Submit farm data profiles to run our 15-agent coordination workflow. This processes farm quality inspection, weather risk, carbon offset estimation, market pricing, and customs audit.
           </p>
         </div>
       </div>
@@ -569,7 +604,7 @@ export default function ExportReadinessPage() {
             {loading ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
-                Orchestrating 10 Sub-Agents…
+                Orchestrating 15 Sub-Agents…
               </>
             ) : (
               <>
@@ -630,12 +665,12 @@ export default function ExportReadinessPage() {
               <div className="space-y-4">
                 <div className="flex justify-between items-center text-xs font-bold text-slate-400">
                   <span>AGENT PIPELINE EXECUTION IN PROGRESS</span>
-                  <span>{animationStep + 1} / 10 Completed</span>
+                  <span>{animationStep + 1} / 15 Completed</span>
                 </div>
                 <div className="w-full bg-slate-100 dark:bg-slate-850 h-2.5 rounded-full overflow-hidden">
                   <div
                     className="bg-emerald-600 h-full transition-all duration-350"
-                    style={{ width: `${(animationStep / 10) * 100}%` }}
+                    style={{ width: `${(animationStep / 15) * 100}%` }}
                   />
                 </div>
                 <p className="text-xs text-slate-500 flex items-center gap-1.5">
@@ -648,7 +683,7 @@ export default function ExportReadinessPage() {
             </div>
           )}
 
-          {/* 10 Agent Response Grid */}
+          {/* 15 Agent Response Grid */}
           <div className="space-y-4">
             {/* If no pipeline has run yet */}
             {!loading && !pipelineData && (

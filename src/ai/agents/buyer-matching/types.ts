@@ -18,6 +18,7 @@ export interface BuyerMatch {
   buyerName: string;
   compatibilityScore: number;
   reasons: string[];
+  rating?: number;
 }
 
 export interface BuyerMatchingOutput {

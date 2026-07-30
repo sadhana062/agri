@@ -15,12 +15,12 @@ Farmer's Profile:
 Candidate Buyers Database:
 ${JSON.stringify(buyersList)}
 
-Task:
 Calculate a compatibility score (0-100) for each buyer in the database.
 Match based on:
 1. Crop type match (relevance).
 2. Certification fit (buyers value organic or GlobalGAP certifications).
 3. Budget compatibility.
+4. Buyer ratings and complaint history (higher ratings increase score, low ratings or recurring complaints decrease it).
 Provide reasons for each match. Rank matches from best to worst.
 
 Respond ONLY with a JSON object in this format:

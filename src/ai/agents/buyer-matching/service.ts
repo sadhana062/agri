@@ -1,6 +1,7 @@
 import { AgentResult } from "@/ai/types/shared.types";
 import { db } from "@/lib/db";
 import { BuyerMatchingInput, BuyerMatch, BuyerMatchingOutput } from "./types";
+import { getBuyerRating } from "@/ai/lib/ratings";
 import { callGemini } from "@/ai/lib/gemini";
 import { buildBuyerMatchingPrompt } from "./prompt";
 
@@ -13,6 +14,17 @@ export const buildBuyerMatchingResult = async (
     take: 10,
   });
 
+  const buyersWithRatings = buyers.map((b) => {
+    const ratingRecord = getBuyerRating(b.companyName);
+    return {
+      id: b.id,
+      companyName: b.companyName,
+      rating: ratingRecord.rating,
+      ratingCount: ratingRecord.count,
+      latestComments: ratingRecord.comments.slice(0, 2),
+    };
+  });
+
   // Calculate fallback matches
   const matches: BuyerMatch[] = buyers.map((buyer) => {
     const hasCertificationOverlap =
@@ -21,16 +33,34 @@ export const buildBuyerMatchingResult = async (
         (cert) => cert.toLowerCase().includes("organic") || cert.toLowerCase().includes("global")
       );
     const budgetFit = input.budgetRange.min <= 20000 && input.budgetRange.max >= 5000;
-    const score = Math.min(100, 55 + (hasCertificationOverlap ? 20 : 0) + (budgetFit ? 15 : 0) + 10);
+    
+    const ratingRecord = getBuyerRating(buyer.companyName);
+    const rating = ratingRecord.rating;
+    
+    let ratingModifier = 0;
+    const ratingReason = `Buyer rating is ${rating}/5 (${ratingRecord.count} reviews)`;
+    if (rating >= 4.5) {
+      ratingModifier = 10;
+    } else if (rating < 3.5) {
+      ratingModifier = -20;
+    }
+    
+    const score = Math.min(
+      100,
+      Math.max(0, 50 + (hasCertificationOverlap ? 15 : 0) + (budgetFit ? 10 : 0) + ratingModifier + 15)
+    );
 
     return {
       buyerId: buyer.id,
       buyerName: buyer.companyName,
       compatibilityScore: score,
+      rating,
       reasons: [
         `Interested in ${input.crop}`,
         hasCertificationOverlap ? "Matches certification expectations" : "Certification fit needs review",
         budgetFit ? "Budget range is compatible" : "Budget range may need adjustment",
+        ratingReason,
+        ...(ratingRecord.comments.length > 0 ? [`Feedback: "${ratingRecord.comments[0]}"`] : []),
       ],
     };
   });
@@ -39,10 +69,10 @@ export const buildBuyerMatchingResult = async (
 
   const fallback: BuyerMatchingOutput = {
     matches,
-    summary: `Matched ${matches.length} verified buyers for ${input.crop} with compatibility scoring based on certification, budget, and location fit.`,
+    summary: `Matched ${matches.length} verified buyers for ${input.crop} with compatibility scoring based on certification, budget, and buyer transaction rating feedback loop.`,
   };
 
-  const prompt = buildBuyerMatchingPrompt(input as Record<string, unknown>, buyers);
+  const prompt = buildBuyerMatchingPrompt(input as Record<string, unknown>, buyersWithRatings);
 
   return callGemini<BuyerMatchingOutput>(prompt, fallback, {
     responseMimeType: "application/json",

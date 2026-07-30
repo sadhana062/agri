@@ -1,0 +1,122 @@
+{
+  "buyerRatings": {
+    "Apex Agro Logistics": {
+      "rating": 4.8,
+      "count": 16,
+      "comments": [
+        "Smooth trade completion.",
+        "Smooth trade completion.",
+        "Smooth trade completion.",
+        "Smooth trade completion.",
+        "Prompt payments and excellent communication.",
+        "Smooth customs handling for Dubai exports."
+      ],
+      "history": [
+        {
+          "transactionId": "TX-8028",
+          "date": "2026-07-30",
+          "status": "COMPLETED",
+          "rating": 5
+        },
+        {
+          "transactionId": "TX-8966",
+          "date": "2026-07-30",
+          "status": "COMPLETED",
+          "rating": 5
+        },
+        {
+          "transactionId": "TX-3924",
+          "date": "2026-07-29",
+          "status": "COMPLETED",
+          "rating": 5
+        },
+        {
+          "transactionId": "TX-9321",
+          "date": "2026-07-29",
+          "status": "COMPLETED",
+          "rating": 5
+        },
+        {
+          "transactionId": "TX-9901",
+          "date": "2026-03-12",
+          "status": "COMPLETED",
+          "rating": 5
+        },
+        {
+          "transactionId": "TX-9902",
+          "date": "2026-04-18",
+          "status": "COMPLETED",
+          "rating": 4
+        }
+      ]
+    },
+    "InterContinental Grains": {
+      "rating": 3.2,
+      "count": 5,
+      "comments": [
+        "Delayed payment by 14 days on last shipment.",
+        "Cargo clearance took longer than expected due to documentation issues."
+      ],
+      "history": [
+        {
+          "transactionId": "TX-9801",
+          "date": "2026-01-20",
+          "status": "DELAYED",
+          "rating": 3
+        },
+        {
+          "transactionId": "TX-9802",
+          "date": "2026-02-15",
+          "status": "COMPLETED",
+          "rating": 4
+        },
+        {
+          "transactionId": "TX-9803",
+          "date": "2026-05-10",
+          "status": "DISPUTED",
+          "rating": 2
+        }
+      ]
+    }
+  },
+  "farmRatings": {
+    "Green Valley Cooperatives": {
+      "rating": 4.7,
+      "count": 18,
+      "comments": [
+        "High quality organic cardamom, met all grading specs.",
+        "Reliable packaging, no shipping damage reported."
+      ],
+      "history": [
+        {
+          "transactionId": "TX-9701",
+          "date": "2026-02-10",
+          "status": "COMPLETED",
+          "rating": 5
+        },
+        {
+          "transactionId": "TX-9702",
+          "date": "2026-03-25",
+          "status": "COMPLETED",
+          "rating": 4
+        }
+      ]
+    },
+    "Harvest Gold Estates": {
+      "rating": 4.5,
+      "count": 22,
+      "comments": [
+        "Great quality wheat, although packaging could be reinforced.",
+        "Consistent delivery times."
+      ],
+      "history": [
+        {
+          "transactionId": "TX-9601",
+          "date": "2026-01-15",
+          "status": "COMPLETED",
+          "rating": 5
+        }
+      ]
+    }
+  }
+}
